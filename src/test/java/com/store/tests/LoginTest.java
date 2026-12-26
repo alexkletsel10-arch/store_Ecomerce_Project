@@ -22,12 +22,15 @@ public class LoginTest extends TestBase{
                 .verifyAccountPageTitle();
 
     }
-    @Test(dataProvider = "pocoSuccessLoginCsv", dataProviderClass = DataProviders.class)
+    @Test(dataProvider = "pocoInvalidLoginCsv", dataProviderClass = DataProviders.class)
     public void invalidLoginTest(String lEmail, String lPassword){
         new LoginPage(driver)
                 .fillInLoginForm(lEmail, lPassword)
-                .clickOnLoginButtonOnLoginForm()
-                .verifyAccountPageTitle();
+                .clickOnLoginButtonOnLoginForm();
+
+        // After a failed login the site stays on the login page
+        new LoginPage(driver)
+                .verifyLoginErrorMessage("Error: Incorrect login or password provided.");
 
     }
 

@@ -576,7 +576,42 @@ public class DataProviders {
         reader.close();
         return list.iterator();
     }
+    @DataProvider(name = "editDeliveryAddressCsv")
+    public Iterator<Object[]> editDeliveryAddressCsv() throws IOException {
+        List<Object[]> list = new ArrayList<>();
 
+        BufferedReader reader = new BufferedReader(
+                new FileReader(new File("src/test/resources/editDeliveryAddressCsv.csv"))
+        );
+        String line = reader.readLine();
+        while (line != null) {
 
+            String[] split = line.split(",",-1);
 
+            list.add(new Object[]{split[0],split[1],split[2],split[3]}); // address, city, country, region
+
+            line = reader.readLine();
+        }
+        reader.close();
+        return list.iterator();
+    }
+    @DataProvider(name = "newDeliveryAddressCsv")
+    public Iterator<Object[]> newDeliveryAddressCsv() throws IOException {
+        List<Object[]> list = new ArrayList<>();
+
+        BufferedReader reader = new BufferedReader(
+                new FileReader(new File("src/test/resources/newDeliveryAddressCsv.csv"))
+        );
+        String line = reader.readLine();
+        while (line != null) {
+
+            String[] split = line.split(",",-1);
+
+            list.add(new Object[]{split[0],split[1],split[2],split[3],split[4],split[5],split[6]}); // first name, last name, address, city, zip code, country, region
+
+            line = reader.readLine();
+        }
+        reader.close();
+        return list.iterator();
+    }
 }

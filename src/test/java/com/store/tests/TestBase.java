@@ -2,7 +2,6 @@ package com.store.tests;
 
 import Data.TestData;
 import com.store.pages.HomePage;
-import com.store.pages.registrationAndLogin.LoginPage;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -30,16 +29,11 @@ public class TestBase {
 
     }
     public void loginAsRegisteredUser() {
-        HomePage homePage = new HomePage(driver);
-
-        if (!homePage.isLoginLinkPresent()) {
-            homePage.clickOnLogOutLinkIfPresent();
-        }
-
-        homePage.selectLoginLink();
-
-        new LoginPage(driver)
-                .login(TestData.EMAIL, TestData.PASSWORD);
+        // Every test starts in a new browser, so the user is always logged out here
+        new HomePage(driver)
+                .clickOnMyAccountButton()
+                .selectLoginButton()
+                .login(TestData.LOGIN_NAME, TestData.PASSWORD);
     }
 
     @BeforeMethod
